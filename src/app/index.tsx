@@ -1,18 +1,12 @@
 import { StatusBar } from "expo-status-bar";
 import { Text, View } from "react-native";
-import Svg, { Path } from "react-native-svg";
 import { withUniwind } from "uniwind";
+import { Image } from "expo-image";
 
-const StyledPath = withUniwind(Path, {
-  fill: {
-    fromClassName: `fillClassName`,
-    styleProperty: `accentColor`,
-  },
-  stroke: {
-    fromClassName: `strokeClassName`,
-    styleProperty: `accentColor`,
-  },
-})
+Image.prefetch;
+const StyledImage = withUniwind(Image);
+StyledImage.prefetch;
+
 
 export default function App() {
   return (
@@ -39,10 +33,6 @@ export default function App() {
       </Text>
 
       <StatusBar style="dark" />
-
-      <Svg>
-        <StyledPath fillClassName="accent-red" strokeClassName="accent-blue" />
-      </Svg>
     </View>
   );
 }
